@@ -103,26 +103,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .hero__left { justify-self: end; text-align: left; }
 .hero__name { font-size: clamp(46px, 5vw, 72px); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
-.hero__photo { position: relative; width: clamp(260px, 30vw, 420px); aspect-ratio: 1; animation: float 6s ease-in-out infinite; }
-.hero__photo img {
-  position: relative; z-index: 2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
-  border-radius: 50%; filter: saturate(.9) contrast(1.05);
-  box-shadow: 0 40px 80px rgba(0, 0, 0, .45);
+.hero { padding-bottom: 0; align-items: end; }
+.hero__left, .hero__right { align-self: center; }
+.hero__char {
+  position: relative; width: clamp(300px, 34vw, 540px); height: min(86vh, 760px);
+  -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent);
 }
-.hero__ring {
-  position: absolute; inset: -18px; border-radius: 50%;
-  border: 1px dashed var(--line);
-  animation: spin 40s linear infinite;
+.hero__char canvas, .doing__desk canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+.char-fallback {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 80%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%;
+  border-radius: 50%; box-shadow: 0 40px 80px rgba(0, 0, 0, .45);
 }
-.hero__ring::before {
-  content: ""; position: absolute; inset: -60px; border-radius: 50%; z-index: -1;
-  background: radial-gradient(circle, var(--blue-soft), transparent 65%);
-}
-.hero__ring::after {
-  content: ""; position: absolute; top: 50%; left: -5px; width: 10px; height: 10px; border-radius: 50%;
-  background: var(--blue); box-shadow: 0 0 16px var(--blue);
-}
-.hero__role { font-weight: 900; font-size: clamp(36px, 4.1vw, 66px); line-height: .95; letter-spacing: -.02em; margin-top: 10px; }
+.has-3d .char-fallback { display: none; }
+.hero__role { font-weight: 900; font-size: clamp(32px, 3.6vw, 60px); line-height: .95; letter-spacing: -.02em; margin-top: 10px; }
 .hero__role small { display: block; font-size: .72em; }
 .scroll-hint {
   position: absolute; left: 50%; bottom: 28px; translate: -50% 0;
@@ -148,7 +141,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .stats span { flex-basis: 100%; margin-top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
 /* ---------- O que eu faço ---------- */
-.doing { min-height: 100vh; padding: 120px 8vw; display: grid; grid-template-columns: 1fr minmax(320px, 460px); gap: 6vw; align-items: center; }
+.doing { min-height: 100vh; padding: 120px 6vw; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(300px, 420px); gap: 3vw; align-items: center; }
+.doing__desk { position: relative; height: min(72vh, 620px); -webkit-mask-image: radial-gradient(75% 70% at 50% 48%, #000 60%, transparent); mask-image: radial-gradient(75% 70% at 50% 48%, #000 60%, transparent); }
+.about__photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; margin-bottom: 22px; border: 2px solid var(--blue); box-shadow: 0 0 0 6px var(--blue-soft); }
 .countries { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; max-width: 520px; }
 .countries li { font-family: var(--mono); font-size: 12px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
 .countries li b { color: var(--text); font-weight: 700; margin-right: 6px; }
@@ -274,7 +269,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .social { display: none; }
   .hero { grid-template-columns: 1fr; text-align: center; padding-top: 100px; gap: 28px; }
   .hero__left, .hero__right { justify-self: center; text-align: center; }
-  .hero__photo { order: -1; margin: 0 auto; width: 240px; }
+  .hero { align-items: center; padding-bottom: 40px; }
+  .scroll-hint { display: none; }
+  .hero__char { order: -1; margin: 0 auto; width: min(320px, 86vw); height: 380px; }
+  .doing__desk { height: 340px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stats div:nth-child(3) { border-left: 0; }
   .doing { grid-template-columns: 1fr; min-height: auto; }

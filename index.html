@@ -53,19 +53,18 @@
         <p class="script" data-i18n="hero.hello">Olá! Eu sou</p>
         <h1 class="hero__name">Leonardo</h1>
       </div>
-      <div class="hero__photo">
-        <div class="hero__ring"></div>
-        <img src="media/Fotoleo.jpg" alt="Leonardo Thums">
+      <div class="hero__char" id="heroChar">
+        <img src="media/Fotoleo.jpg" alt="Leonardo Thums" class="char-fallback">
       </div>
       <div class="hero__right reveal">
         <p class="script" data-i18n="hero.tags">operações · ti · tradução · 4 idiomas</p>
         <h2 class="hero__role"><span data-i18n="hero.role1">OPERAÇÕES</span><small data-i18n="hero.role2">DIGITAIS & TI</small></h2>
       </div>
-      <a href="#sobre" class="scroll-hint" aria-label="Rolar"><span></span></a>
     </section>
 
     <!-- SOBRE -->
     <section class="about" id="sobre">
+      <img src="media/Fotoleo.jpg" alt="Foto de Leonardo Thums" class="about__photo reveal">
       <p class="eyebrow mono reveal" data-i18n="about.eyebrow">Sobre mim</p>
       <p class="about__text reveal" data-i18n-html="about.text"></p>
       <div class="stats reveal">
@@ -82,6 +81,7 @@
         <h2 class="display"><span data-i18n="do.t1">O</span> <i data-i18n="do.t2">QUE</i><br><span data-i18n="do.t3">EU</span> <b data-i18n="do.t4">FAÇO</b></h2>
         <ul class="countries" id="countries"></ul>
       </div>
+      <div class="doing__desk" id="deskChar" aria-hidden="true"></div>
       <div class="accordion reveal" id="accordion"></div>
     </section>
 
@@ -148,6 +148,13 @@
     </div>
   </div>
 
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="character.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="script.js"></script>
 </body>
